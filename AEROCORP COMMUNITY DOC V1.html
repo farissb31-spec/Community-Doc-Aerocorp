@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEROCORP — Directive Citoyenne N°001</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap');
+
+  :root {
+    --cyan: #00f5ff;
+    --magenta: #ff00aa;
+    --yellow: #ffe600;
+    --dark: #050810;
+    --darker: #020408;
+    --panel: #0a1020;
+    --panel2: #0d1628;
+    --border: #1a3060;
+    --text: #c8deff;
+    --muted: #5a7aaa;
+    --red: #ff2244;
+    --green: #00ff88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Grid bg */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 60px 0 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan);
+  }
+
+  .corp-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(0,245,255,0.4);
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 3px;
+  }
+
+  .year-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 20px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    background: rgba(0,245,255,0.05);
+  }
+
+  .quote-header {
+    margin-top: 28px;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    border-left: 2px solid var(--magenta);
+    padding-left: 16px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  /* NAV / SOMMAIRE */
+  nav {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  nav::before {
+    content: '// SOMMAIRE';
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    position: absolute;
+    top: -10px; left: 20px;
+    background: var(--dark);
+    padding: 0 8px;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 6px;
+  }
+
+  nav a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 5px 8px;
+    transition: color 0.2s, background 0.2s;
+    border-left: 2px solid transparent;
+  }
+  nav a:hover {
+    color: var(--cyan);
+    background: rgba(0,245,255,0.05);
+    border-left-color: var(--cyan);
+  }
+
+  /* SECTIONS */
+  section {
+    margin-bottom: 48px;
+    scroll-margin-top: 20px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-letter {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    background: var(--cyan);
+    padding: 4px 10px;
+    min-width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  section p { margin-bottom: 12px; font-size: 15px; color: var(--text); }
+  section p:last-child { margin-bottom: 0; }
+
+  /* PANELS */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin: 16px 0;
+    position: relative;
+  }
+
+  .panel.cyan { border-left: 3px solid var(--cyan); }
+  .panel.magenta { border-left: 3px solid var(--magenta); }
+  .panel.yellow { border-left: 3px solid var(--yellow); }
+  .panel.red { border-left: 3px solid var(--red); }
+  .panel.green { border-left: 3px solid var(--green); }
+
+  .panel-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .panel.magenta .panel-label { color: var(--magenta); }
+  .panel.yellow .panel-label { color: var(--yellow); }
+  .panel.red .panel-label { color: var(--red); }
+  .panel.green .panel-label { color: var(--green); }
+
+  /* FACTION CARDS */
+  .factions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .faction-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .faction-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .faction-card.aerocorp::before { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .faction-card.greensaka::before { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .faction-card.reds::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+  .faction-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .faction-card.aerocorp .faction-name { color: var(--cyan); }
+  .faction-card.greensaka .faction-name { color: var(--green); }
+  .faction-card.reds .faction-name { color: var(--red); }
+
+  .faction-card p { font-size: 14px; color: var(--muted); margin-bottom: 0; }
+
+  /* ZONES */
+  .zones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .zone-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .zone-icon {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .zone-card.citizen .zone-icon { color: var(--cyan); }
+  .zone-card.corpo .zone-icon { color: var(--yellow); }
+  .zone-card.reds .zone-icon { color: var(--red); }
+  .zone-card.neutral .zone-icon { color: var(--muted); }
+
+  .zone-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .zone-card p { font-size: 13px; color: var(--muted); margin-bottom: 0; }
+
+  /* RULES */
+  .rule {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(26,48,96,0.5);
+  }
+  .rule:last-child { border-bottom: none; }
+
+  .rule-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--magenta);
+    flex-shrink: 0;
+    padding-top: 2px;
+    min-width: 28px;
+  }
+
+  .rule-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .rule-desc { font-size: 14px; color: var(--muted); }
+
+  /* SANCTIONS */
+  .sanction-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .sanction-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  .s1 .sanction-dot { background: #ffe600; box-shadow: 0 0 6px #ffe600; }
+  .s2 .sanction-dot { background: #ff8800; box-shadow: 0 0 6px #ff8800; }
+  .s3 .sanction-dot { background: #ff4400; box-shadow: 0 0 6px #ff4400; }
+  .s4 .sanction-dot { background: #ff0022; box-shadow: 0 0 6px #ff0022; }
+
+  .sanction-type {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 160px;
+  }
+
+  .sanction-desc { font-size: 14px; color: var(--muted); }
+
+  /* JOBS GRID */
+  .jobs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .job-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .job-card:hover { border-color: var(--cyan); }
+
+  .job-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .job-card p { font-size: 13px; color: var(--muted); margin-bottom: 0; }
+
+  /* GLOSSAIRE */
+  .gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 16px 0; }
+
+  .gloss-item {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .gloss-term {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    min-width: 60px;
+    flex-shrink: 0;
+  }
+
+  .gloss-def { font-size: 13px; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0 20px;
+    text-align: center;
+    position: relative;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 1px;
+    background: var(--magenta);
+    box-shadow: 0 0 8px var(--magenta);
+  }
+
+  .footer-corp {
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--cyan);
+    letter-spacing: 6px;
+    margin-bottom: 12px;
+  }
+
+  .footer-quote {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 20px;
+    border-top: 1px solid rgba(26,48,96,0.4);
+  }
+
+  .status-item { display: flex; align-items: center; gap: 6px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 5px var(--green); animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{ opacity:1 } 50%{ opacity:0.3 } }
+
+  /* HIGHLIGHT */
+  .hi-cyan { color: var(--cyan); font-weight: 600; }
+  .hi-mag { color: var(--magenta); font-weight: 600; }
+  .hi-red { color: var(--red); font-weight: 600; }
+  .hi-green { color: var(--green); }
+  .hi-yellow { color: var(--yellow); }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: 1px solid;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .tag.illegal { color: var(--red); border-color: var(--red); background: rgba(255,34,68,0.08); }
+  .tag.legal { color: var(--green); border-color: var(--green); background: rgba(0,255,136,0.06); }
+  .tag.neutral { color: var(--muted); border-color: var(--muted); }
+  .tag.wl { color: var(--yellow); border-color: var(--yellow); background: rgba(255,230,0,0.06); }
+
+  strong { color: #fff; font-weight: 600; }
+  em { color: var(--yellow); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="corp-tag">⬛ AeroCorp // Édition Publique // Document Officiel</div>
+    <h1>NeonCity</h1>
+    <div class="subtitle">DIRECTIVE CITOYENNE N°001</div>
+    <div class="year-badge">ANNÉE 2088</div>
+    <div class="quote-header">
+      « La sécurité est un droit. La liberté, un privilège qui se mérite. »<br>
+      <span style="color:var(--muted);font-size:12px;">— Conseil Directorial AeroCorp</span>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-grid">
+      <a href="#welcome">A. Bienvenue</a>
+      <a href="#history">B. Histoire & Contexte</a>
+      <a href="#geo">C. Géographie</a>
+      <a href="#forces">D. Forces en présence</a>
+      <a href="#charte">E. Charte de conduite</a>
+      <a href="#sanctions">F. Sanctions</a>
+      <a href="#identity">G. Identité citoyenne</a>
+      <a href="#cyber">H. Cyberpsychose</a>
+      <a href="#jobs">I. Métiers & Affiliations</a>
+      <a href="#eco">J. Économie</a>
+      <a href="#drugs">K. Substances</a>
+      <a href="#death">L. Mort & Soins</a>
+      <a href="#comms">M. Communication</a>
+      <a href="#events">N. Événements</a>
+      <a href="#seasons">O. Saisons & Cycles</a>
+      <a href="#faq">P. FAQ</a>
+      <a href="#glossary">Q. Glossaire</a>
+    </div>
+  </nav>
+
+  <!-- A -->
+  <section id="welcome">
+    <div class="section-head">
+      <span class="section-letter">A</span>
+      <span class="section-title">Bienvenue à NeonCity</span>
+    </div>
+    <p>Citoyen, citoyenne,</p>
+    <p>Vous tenez entre vos mains la <span class="hi-cyan">Directive Citoyenne d'AeroCorp</span>. Ce document est votre guide. Il décrit la ville dans laquelle vous vivez, les règles qui la régissent, et la place que vous y occupez.</p>
+    <div class="panel cyan">
+      <div class="panel-label">// Message officiel</div>
+      <p>NeonCity n'est pas une ville comme les autres. C'est un sanctuaire. Un sanctuaire qu'AeroCorp protège, finance et éclaire. En échange de votre coopération, vous bénéficiez d'un cadre de vie sécurisé, d'opportunités professionnelles, et d'un avenir.</p>
+    </div>
+    <p style="color:var(--red);font-family:'Share Tech Mono',monospace;font-size:13px;letter-spacing:2px;">⚠ Le respect de ces directives n'est pas optionnel.</p>
+  </section>
+
+  <!-- B -->
+  <section id="history">
+    <div class="section-head">
+      <span class="section-letter">B</span>
+      <span class="section-title">Histoire & Contexte Mondial</span>
+    </div>
+    <p>Les États-nations, tels qu'ils existaient au siècle dernier, ont disparu. Effondrés sous le poids de guerres, crises économiques et instabilité climatique, ils ont laissé place à un nouvel ordre : <strong>la gouvernance corporative</strong>.</p>
+    <p>Aujourd'hui, ce sont les mégacorporations qui assurent ce que les États ne pouvaient plus garantir : la sécurité, l'énergie, l'emploi, la santé, l'innovation.</p>
+
+    <div class="panel magenta">
+      <div class="panel-label">// L'attentat — événement critique</div>
+      <p>Il y a peu, le chef historique des <span class="hi-red">Reds</span> a revendiqué un attentat majeur au cœur de NeonCity, faisant des dizaines de victimes civiles. Depuis, la tension entre les forces corporatives et les cellules anarchistes ne cesse de monter. La ville vit sous un <strong>état d'alerte permanent</strong>.</p>
+    </div>
+
+    <div class="panel yellow">
+      <div class="panel-label">// Note importante — nuance</div>
+      <p>AeroCorp ne se considère pas comme l'oppresseur, et les Reds ne se considèrent pas comme des terroristes. Chacun croit défendre une vision juste du monde. <em>C'est dans cette zone grise que se joue le RP de NeonCity.</em></p>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section id="geo">
+    <div class="section-head">
+      <span class="section-letter">C</span>
+      <span class="section-title">Géographie de NeonCity</span>
+    </div>
+    <p>NeonCity se divise en <strong>quatre zones distinctes</strong>, chacune avec son ambiance, ses règles tacites et ses dangers.</p>
+    <div class="zones">
+      <div class="zone-card citizen">
+        <div class="zone-icon">◆ ZONE-01</div>
+        <div class="zone-name">Zone Citoyenne</div>
+        <p>Logements, commerces, vie quotidienne. Surveillance corpo modérée, criminalité contenue.</p>
+      </div>
+      <div class="zone-card corpo">
+        <div class="zone-icon">◆ ZONE-02</div>
+        <div class="zone-name">Zone Corporative</div>
+        <p>Tours AeroCorp & Greensaka. Hautement sécurisée. Accès non autorisé sévèrement puni.</p>
+      </div>
+      <div class="zone-card reds">
+        <div class="zone-icon">◆ ZONE-03</div>
+        <div class="zone-name">Zone Anarchiste</div>
+        <p>Territoire des Reds. Zone de non-droit. Marché noir, contrebande et dangers.</p>
+      </div>
+      <div class="zone-card neutral">
+        <div class="zone-icon">◆ ZONE-04</div>
+        <div class="zone-name">Zone Neutre</div>
+        <p>Terrain d'échanges. Ni Reds ni Corpos. Négociations et affaires discrètes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section id="forces">
+    <div class="section-head">
+      <span class="section-letter">D</span>
+      <span class="section-title">Les Forces en Présence</span>
+    </div>
+    <div class="factions">
+      <div class="faction-card aerocorp">
+        <div class="faction-name">⬛ AeroCorp</div>
+        <p>Mégacorporation dominante. Énergie & armement. Contrôle politique et économique de NeonCity. Vision : monde sécurisé, ordonné, prospère.</p>
+      </div>
+      <div class="faction-card greensaka">
+        <div class="faction-name">◈ Greensaka</div>
+        <p>Corporation partenaire et concurrente. Présente sur d'autres secteurs. Coexiste avec AeroCorp dans une rivalité feutrée mais réelle.</p>
+      </div>
+      <div class="faction-card reds">
+        <div class="faction-name">⬤ Les Reds</div>
+        <p>Mouvement anarchiste organisé. Sabotage, propagande, opérations armées. Vision : abolition du pouvoir corporatif, liberté totale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- E -->
+  <section id="charte">
+    <div class="section-head">
+      <span class="section-letter">E</span>
+      <span class="section-title">Charte de Conduite Citoyenne</span>
+    </div>
+    <p>NeonCity fonctionne sur un système <strong>Serious RP</strong>. Chaque action doit être justifiée, jouée, et cohérente avec votre personnage et l'univers.</p>
+
+    <div class="panel cyan" style="margin-bottom:20px">
+      <div class="panel-label">// Règles fondamentales</div>
+      <div class="rule">
+        <div class="rule-num">R.01</div>
+        <div>
+          <div class="rule-title">Toujours jouer la scène</div>
+          <div class="rule-desc">Règle d'or. Une scène RP se joue jusqu'au bout. Jamais on ne coupe une scène en cours. Arbitrage staff possible a posteriori si besoin.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">R.02</div>
+        <div>
+          <div class="rule-title">Le RP passe par la parole</div>
+          <div class="rule-desc">Avant d'agir, on parle. Braquage, arrestation, kidnapping — tout commence par du dialogue. Tirer sans sommation sans justification IC est interdit.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">R.03</div>
+        <div>
+          <div class="rule-title">Cohérence des actions</div>
+          <div class="rule-desc">Vos actions doivent avoir un sens dans l'univers. La logique doit guider chaque scène. Le RP est une narration collective.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">R.04</div>
+        <div>
+          <div class="rule-title">Respect des autres joueurs</div>
+          <div class="rule-desc">Hors RP, le respect est absolu. Aucune insulte, aucun harcèlement, aucune discrimination. Tolérance zéro — exclusion immédiate.</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-family:'Orbitron',monospace;font-size:12px;color:var(--magenta);letter-spacing:2px;margin-bottom:12px;">// FAUTES RP DÉFINIES</p>
+    <div class="panel red">
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">RDM</div>
+        <div>
+          <div class="rule-title">Random Death Match</div>
+          <div class="rule-desc">Tuer un joueur sans raison RP valable, sans interaction préalable, sans justification cohérente.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">CK</div>
+        <div>
+          <div class="rule-title">CarKill</div>
+          <div class="rule-desc">Utiliser un véhicule comme arme pour tuer ou blesser un joueur sans raison RP valable.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">FRP</div>
+        <div>
+          <div class="rule-title">FailRP</div>
+          <div class="rule-desc">Action qui brise l'immersion ou sans sens dans le contexte RP. Ex : sortir une arme dans un commissariat bondé, ignorer une blessure grave.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">PG</div>
+        <div>
+          <div class="rule-title">PowerGaming</div>
+          <div class="rule-desc">Forcer une action sur un autre joueur sans lui laisser la possibilité de réagir. Refuser toute conséquence sur soi-même.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">MG</div>
+        <div>
+          <div class="rule-title">MetaGaming</div>
+          <div class="rule-desc">Utiliser en RP des informations obtenues hors RP : spectateur, Discord, pseudo du joueur, stream...</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">CL</div>
+        <div>
+          <div class="rule-title">CombatLog</div>
+          <div class="rule-desc">Quitter le serveur en plein combat ou scène RP pour échapper aux conséquences.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel green" style="margin-top:16px">
+      <div class="panel-label">// Âge minimum</div>
+      <p><strong>16 ans et plus</strong> requis. Aucune dérogation accordée.</p>
+    </div>
+  </section>
+
+  <!-- F -->
+  <section id="sanctions">
+    <div class="section-head">
+      <span class="section-letter">F</span>
+      <span class="section-title">Sanctions & Échelle Disciplinaire</span>
+    </div>
+    <div class="sanction-row s1">
+      <div class="sanction-dot"></div>
+      <div class="sanction-type">WARN</div>
+      <div class="sanction-desc">Première infraction légère. Avertissement pédagogique.</div>
+    </div>
+    <div class="sanction-row s2">
+      <div class="sanction-dot"></div>
+      <div class="sanction-type">KICK</div>
+      <div class="sanction-desc">Récidive ou infraction modérée.</div>
+    </div>
+    <div class="sanction-row s3">
+      <div class="sanction-dot"></div>
+      <div class="sanction-type">BAN TEMPORAIRE</div>
+      <div class="sanction-desc">Infractions répétées ou graves.</div>
+    </div>
+    <div class="sanction-row s4">
+      <div class="sanction-dot"></div>
+      <div class="sanction-type">BAN DÉFINITIF</div>
+      <div class="sanction-desc">Infractions très graves ou récidive après ban temp.</div>
+    </div>
+
+    <div class="panel red" style="margin-top:16px">
+      <div class="panel-label">// Ban direct — sans étapes</div>
+      <p>Triche / exploits / bug abuse · Discrimination & harcèlement · Doxxing & menaces réelles · Leak de données staff · Comportement toxique manifeste</p>
+    </div>
+    <p style="margin-top:16px;font-size:14px;color:var(--muted)">Tout joueur sanctionné peut faire appel via <strong style="color:var(--cyan)">#contact</strong> sur le Discord, avec preuves et explication.</p>
+  </section>
+
+  <!-- G -->
+  <section id="identity">
+    <div class="section-head">
+      <span class="section-letter">G</span>
+      <span class="section-title">Identité Citoyenne</span>
+    </div>
+    <div class="panel cyan">
+      <div class="panel-label">// Liberté de création</div>
+      <p>Aucun background écrit obligatoire. Vous construisez votre personnage <strong>en jouant</strong>. Tout est RP pur, sans système de compétences ou de classes.</p>
+    </div>
+    <p style="margin-top:14px"><strong>Origines :</strong> Toutes origines, ethnies et nationalités acceptées. Liberté totale sur le passé de votre personnage (cohérent avec l'univers 2088).</p>
+    <p><strong>Nombre de personnages :</strong> <span class="hi-cyan">2 maximum</span> par joueur. Aucun transfert d'infos, d'objets ou de ressources entre eux.</p>
+    <p><strong>Nom :</strong> Choisissez un nom crédible. Les noms ridicules sont interdits sauf exception appréciée par le staff.</p>
+  </section>
+
+  <!-- H -->
+  <section id="cyber">
+    <div class="section-head">
+      <span class="section-letter">H</span>
+      <span class="section-title">La Cyberpsychose</span>
+    </div>
+    <p>L'augmentation cybernétique est une réalité de NeonCity. Mais elle a un prix.</p>
+    <div class="panel magenta">
+      <div class="panel-label">// Jauge de cyberpsychose</div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--green)">LOW</div>
+        <div>
+          <div class="rule-title" style="color:var(--green)">Petits implants</div>
+          <div class="rule-desc">Optiques basiques, mémoire — impact faible sur la jauge.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--yellow)">MID</div>
+        <div>
+          <div class="rule-title" style="color:var(--yellow)">Implants moyens</div>
+          <div class="rule-desc">Membres synthétiques, neuro-enhancers — impact modéré.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num" style="color:var(--red)">HIGH</div>
+        <div>
+          <div class="rule-title" style="color:var(--red)">Implants lourds</div>
+          <div class="rule-desc">Full-body chrome, armement intégré — impact élevé.</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel red">
+      <div class="panel-label">// Symptômes à jouer</div>
+      <p>Crises d'agressivité · Hallucinations · Perte d'empathie · Comportements erratiques · Décrochages complets</p>
+      <p style="margin-top:8px">À jauge pleine : <strong>CYBERPSYCHO</strong>. État RP lourd à jouer pleinement. Les autorités traiteront un cyberpsycho comme une menace.</p>
+    </div>
+    <p style="margin-top:14px">Seuls les <strong>chirurgiens spécialisés (Ripperdocs)</strong> peuvent retirer du chrome et faire baisser la jauge. Service précieux, parfois cher, parfois clandestin.</p>
+  </section>
+
+  <!-- I -->
+  <section id="jobs">
+    <div class="section-head">
+      <span class="section-letter">I</span>
+      <span class="section-title">Métiers & Affiliations</span>
+    </div>
+    <p>Tout se fait <strong>in-game</strong>. Pas de candidature externe pour la majorité des métiers. Vous postulez, prouvez, évoluez, le tout en jeu.</p>
+    <div class="jobs">
+      <div class="job-card">
+        <div class="job-title">Citoyen</div>
+        <p>Libre de toute affiliation. Mille activités possibles. Le cœur de la ville.</p>
+        <div style="margin-top:8px"><span class="tag neutral">LIBRE</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Employé Corpo</div>
+        <p>AeroCorp ou Greensaka. Recrutement IN-GAME. Salaire, zones restreintes, missions.</p>
+        <div style="margin-top:8px"><span class="tag legal">LÉGAL</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Sécurité Civile</div>
+        <p>Forces de l'ordre sous mandat AeroCorp. Maintien de l'ordre, enquêtes.</p>
+        <div style="margin-top:8px"><span class="tag wl">WHITELIST</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Médecin</div>
+        <p>Personnel hospitalier. Soigne blessures, sort les patients du coma.</p>
+        <div style="margin-top:8px"><span class="tag legal">LÉGAL</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Ripperdoc</div>
+        <p>Spécialiste cybernétique. Pose, retire, modifie les implants. Traite la cyberpsychose.</p>
+        <div style="margin-top:8px"><span class="tag neutral">NEUTRE</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Journaliste</div>
+        <p>Couvre l'actualité. Indépendant ou corpo. Information ou propagande.</p>
+        <div style="margin-top:8px"><span class="tag neutral">LIBRE</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Commerçant</div>
+        <p>Bar, club, boutique, garage. Lieu de vie et plaque tournante d'infos.</p>
+        <div style="margin-top:8px"><span class="tag legal">LÉGAL</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Les Reds</div>
+        <p>Affiliation clandestine. Opérations contre les corpos. Hors-la-loi par définition.</p>
+        <div style="margin-top:8px"><span class="tag illegal">ILLÉGAL</span></div>
+      </div>
+      <div class="job-card">
+        <div class="job-title">Hors-système</div>
+        <p>Mercenaire, fixer, dealer, hacker. Chacun fait ce qu'il veut, à ses risques.</p>
+        <div style="margin-top:8px"><span class="tag illegal">RISQUÉ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- J -->
+  <section id="eco">
+    <div class="section-head">
+      <span class="section-letter">J</span>
+      <span class="section-title">Économie & Monnaie</span>
+    </div>
+    <p>La monnaie officielle de NeonCity est la <strong class="hi-cyan">Roupie (₹)</strong>, acceptée partout.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+      <div class="panel cyan">
+        <div class="panel-label">// Revenus</div>
+        <p>Salaires fixes pour métiers déclarés. Primes selon performances et missions. Tout ce gagné en RP vous appartient.</p>
+      </div>
+      <div class="panel green">
+        <div class="panel-label">// Propriété</div>
+        <p>Appartements achetables. Posséder son chez-soi est un pilier d'une vie stable à NeonCity.</p>
+      </div>
+      <div class="panel magenta">
+        <div class="panel-label">// Marché noir</div>
+        <p>Exclusivement entre joueurs. Aucun PNJ vendeur. Tout passe par les négociations et réseaux.</p>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">Aucune taxe prélevée automatiquement. AeroCorp finance la ville par ses propres moyens.</p>
+  </section>
+
+  <!-- K -->
+  <section id="drugs">
+    <div class="section-head">
+      <span class="section-letter">K</span>
+      <span class="section-title">Substances Réglementées</span>
+    </div>
+    <div class="panel red">
+      <div class="panel-label">// Statut légal</div>
+      <p>La consommation, la possession et le trafic sont <strong>illégaux</strong> aux yeux de la Sécurité Civile.</p>
+    </div>
+    <p style="margin-top:14px">Les drogues circulent principalement via <span class="hi-red">Les Reds</span>, qui en contrôlent la majorité de la production et distribution. Les substances ont des effets RP réels et attendus : euphorie, paranoïa, agressivité, lucidité, dépendance. <strong>Vous les jouez.</strong></p>
+  </section>
+
+  <!-- L -->
+  <section id="death">
+    <div class="section-head">
+      <span class="section-letter">L</span>
+      <span class="section-title">Mort, Coma & Soins</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <div class="panel cyan">
+        <div class="panel-label">// Coma technique</div>
+        <p>Mort en jeu = coma. Un médecin, chirurgien ou robot soigneur peut vous ramener. Pas permanent.</p>
+      </div>
+      <div class="panel red">
+        <div class="panel-label">// Permadeath RP</div>
+        <p>Mort dans une scène jouée et cohérente = mort <strong>définitive</strong>. Votre personnage disparaît.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted)">En cas de désaccord sur une mort RP, le staff peut intervenir et réécrire la scène si la décision ne respecte pas la cohérence ou les règles.</p>
+  </section>
+
+  <!-- M -->
+  <section id="comms">
+    <div class="section-head">
+      <span class="section-letter">M</span>
+      <span class="section-title">Communication Officielle</span>
+    </div>
+    <div class="panel cyan">
+      <div class="panel-label">// Discord — plateforme officielle</div>
+      <p>Annonces officielles · Recrutement & support · Espaces communautaires · Événements</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px">
+      <div class="panel" style="border-left:3px solid var(--muted)">
+        <div class="panel-label" style="color:var(--muted)">#recrutement</div>
+        <p style="font-size:14px">Postuler au staff, devenir event-maker, rejoindre l'équipe.</p>
+      </div>
+      <div class="panel" style="border-left:3px solid var(--muted)">
+        <div class="panel-label" style="color:var(--muted)">#contact</div>
+        <p style="font-size:14px">Signaler un joueur, déposer une plainte, faire appel d'une sanction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- N -->
+  <section id="events">
+    <div class="section-head">
+      <span class="section-letter">N</span>
+      <span class="section-title">Événements & Vie Civile</span>
+    </div>
+    <p>L'équipe organise au minimum <strong>1 événement par mois</strong>, avec un objectif de 2 mensuels.</p>
+    <div class="panel cyan">
+      <div class="panel-label">// Types d'événements officiels</div>
+      <p>Crises sécuritaires · Conflits inter-corpos · Opérations Reds · Élections internes · Crises sanitaires · Scénarios secrets</p>
+    </div>
+    <p style="margin-top:14px">Les <strong>événements joueurs</strong> sont encouragés. Soirées, courses, tournois, manifestations — tout est possible avec validation préalable du staff.</p>
+  </section>
+
+  <!-- O -->
+  <section id="seasons">
+    <div class="section-head">
+      <span class="section-letter">O</span>
+      <span class="section-title">Saisons & Cycles</span>
+    </div>
+    <p>NeonCity fonctionne par <strong>saisons de 3 mois</strong>. À la fin de chaque saison, un <span class="hi-cyan">WIPE</span> est effectué.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0">
+      <div class="panel red"><div class="panel-label">// Wipe</div><p style="font-size:14px">Économies réinitialisées</p></div>
+      <div class="panel cyan"><div class="panel-label">// Conservé</div><p style="font-size:14px">Implants conservés</p></div>
+      <div class="panel cyan"><div class="panel-label">// Optionnel</div><p style="font-size:14px">Personnage & background</p></div>
+      <div class="panel green"><div class="panel-label">// Nouveau</div><p style="font-size:14px">Scénarios narratifs</p></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted)">Les wipes saisonniers gardent l'expérience fraîche, équilibrée, et donnent à chaque joueur les mêmes chances.</p>
+  </section>
+
+  <!-- P -->
+  <section id="faq">
+    <div class="section-head">
+      <span class="section-letter">P</span>
+      <span class="section-title">FAQ Citoyenne</span>
+    </div>
+    <div class="panel cyan">
+      <div class="rule">
+        <div class="rule-num">Q.</div>
+        <div>
+          <div class="rule-title">Je suis nouveau, je commence comment ?</div>
+          <div class="rule-desc">Connectez-vous, créez votre personnage, choisissez un nom cohérent. Plongez en ville. Parlez aux gens. Trouvez un job, un appart, un objectif. Tout se construit en jouant.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">Q.</div>
+        <div>
+          <div class="rule-title">Je peux rejoindre AeroCorp dès le début ?</div>
+          <div class="rule-desc">Oui, mais le recrutement se fait IN-GAME. Présentez-vous aux représentants corpo et faites vos preuves.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">Q.</div>
+        <div>
+          <div class="rule-title">Je peux jouer un Red dès le départ ?</div>
+          <div class="rule-desc">Oui, même logique : prenez contact IN-GAME avec des membres déjà en place.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">Q.</div>
+        <div>
+          <div class="rule-title">Je peux créer mon propre gang ?</div>
+          <div class="rule-desc">Oui, à vos risques et périls. Personne ne vous protège, personne ne vous attaque sans raison non plus.</div>
+        </div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">Q.</div>
+        <div>
+          <div class="rule-title">Mon personnage est mort en scène, je peux le récupérer ?</div>
+          <div class="rule-desc">Si la mort est jouée et cohérente, non. Si vous estimez que la scène n'a pas respecté les règles, faites appel via #contact.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q -->
+  <section id="glossary">
+    <div class="section-head">
+      <span class="section-letter">Q</span>
+      <span class="section-title">Glossaire</span>
+    </div>
+    <div class="gloss">
+      <div class="gloss-item"><div class="gloss-term">RP</div><div class="gloss-def">Roleplay — incarner et jouer son personnage</div></div>
+      <div class="gloss-item"><div class="gloss-term">HRP</div><div class="gloss-def">Hors RP — en dehors du jeu de rôle</div></div>
+      <div class="gloss-item"><div class="gloss-term">IC</div><div class="gloss-def">In-Character — ce que sait votre personnage</div></div>
+      <div class="gloss-item"><div class="gloss-term">OOC</div><div class="gloss-def">Out-Of-Character — ce que vous savez en tant que joueur</div></div>
+      <div class="gloss-item"><div class="gloss-term">Permadeath</div><div class="gloss-def">Mort définitive du personnage</div></div>
+      <div class="gloss-item"><div class="gloss-term">RDM</div><div class="gloss-def">Random Death Match — kill sans raison RP</div></div>
+      <div class="gloss-item"><div class="gloss-term">CarKill</div><div class="gloss-def">Véhicule utilisé comme arme illégitimement</div></div>
+      <div class="gloss-item"><div class="gloss-term">MG</div><div class="gloss-def">MetaGaming — infos OOC utilisées IC</div></div>
+      <div class="gloss-item"><div class="gloss-term">PG</div><div class="gloss-def">PowerGaming — forcer des actions sur autrui</div></div>
+      <div class="gloss-item"><div class="gloss-term">FailRP</div><div class="gloss-def">Action qui brise l'immersion</div></div>
+      <div class="gloss-item"><div class="gloss-term">Wipe</div><div class="gloss-def">Réinitialisation de saison</div></div>
+      <div class="gloss-item"><div class="gloss-term">WL</div><div class="gloss-def">Whitelist — accès restreint à un rôle</div></div>
+      <div class="gloss-item"><div class="gloss-term">Chrome</div><div class="gloss-def">Implants cybernétiques (argot)</div></div>
+      <div class="gloss-item"><div class="gloss-term">Cyberpsycho</div><div class="gloss-def">Personne ayant succombé à la cyberpsychose</div></div>
+      <div class="gloss-item"><div class="gloss-term">Ripperdoc</div><div class="gloss-def">Chirurgien spécialisé en implants (argot)</div></div>
+      <div class="gloss-item"><div class="gloss-term">Corpo</div><div class="gloss-def">Employé d'une mégacorporation</div></div>
+      <div class="gloss-item"><div class="gloss-term">Red</div><div class="gloss-def">Membre du mouvement anarchiste Les Reds</div></div>
+      <div class="gloss-item"><div class="gloss-term">Fixer</div><div class="gloss-def">Intermédiaire, faiseur de deals</div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-corp">AEROCORP</div>
+    <div class="footer-quote">« Bienvenue à NeonCity, citoyen. Travaillez. Consommez. Restez en vie. »</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted)">Directive Citoyenne N°001 · Édition Publique · Année 2088 · AeroCorp veille.</div>
+    <div class="status-bar">
+      <div class="status-item"><div class="status-dot"></div>RÉSEAU ACTIF</div>
+      <div class="status-item"><div class="status-dot"></div>SURVEILLANCE EN LIGNE</div>
+      <div class="status-item"><div class="status-dot"></div>ÉTAT D'ALERTE : ÉLEVÉ</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
